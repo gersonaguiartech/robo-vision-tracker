@@ -51,3 +51,16 @@ if __name__ == "__main__":
     print(" Acesse o painel em: http://localhost:5000")
     print("======================================================")
     app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
+
+@app.route("/api/export/csv")
+def api_export_csv():
+    t = tracker.get_telemetry()
+    csv_data = (
+        "modo,detectado,comando,angulo_graus,offset_px,fps,pacote_serial\n"
+        f"{t['mode']},{t['detected']},{t['command']},{t['angle_deg']},{t['offset_px']},{t['fps']},{t['last_packet']}\n"
+    )
+    return Response(
+        csv_data,
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=telemetria_robo_4wd.csv"}
+    )
