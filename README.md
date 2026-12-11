@@ -29,3 +29,7 @@ Sistema em **Python** desenvolvido por **Gerson Aguiar (GG)** para navegaÃ§Ã£o a
 
 3. **Acesse o painel no navegador:**
    Abra `http://localhost:5000` (funciona tanto com webcam real quanto no modo simulado automÃ¡tico).
+
+## Exportação de Dados
+- `GET /api/export/csv`: Baixa o snapshot atual da telemetria do robô 4WD em formato CSV.
+
