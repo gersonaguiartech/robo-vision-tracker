@@ -45,13 +45,6 @@ def api_config():
     return jsonify({"ok": True})
 
 
-if __name__ == "__main__":
-    print("======================================================")
-    print(" Robo Vision Tracker - LIMIAR / ECOSHUB")
-    print(" Acesse o painel em: http://localhost:5000")
-    print("======================================================")
-    app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
-
 @app.route("/api/export/csv")
 def api_export_csv():
     t = tracker.get_telemetry()
@@ -64,3 +57,7 @@ def api_export_csv():
         mimetype="text/csv",
         headers={"Content-Disposition": "attachment; filename=telemetria_robo_4wd.csv"}
     )
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
+
